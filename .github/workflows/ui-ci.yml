@@ -16,7 +16,7 @@ jobs:
       context: ./src/ui
       dockerfile: ./src/ui/Dockerfile
       image: apsfl/retail-ui
-      sonar-project-key: Maddu-dev_retail-app-ui
+      sonar-project-key: maddu-dev_retail-ui
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
