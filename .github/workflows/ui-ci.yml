@@ -1,0 +1,20 @@
+name: ui-ci
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/ui/**", ".github/workflows/**"]
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci-reusable.yml
+    with:
+      service: ui
+      context: ./src/ui
+      dockerfile: ./src/ui/Dockerfile
+      image: apsfl/retail-ui
+      sonar-project-key: Maddu-dev_retail-app-ui
+    secrets:
+      DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+      DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
