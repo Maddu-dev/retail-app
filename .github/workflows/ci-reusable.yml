@@ -11,6 +11,7 @@ on:
     secrets:
       DOCKERHUB_USERNAME: { required: true }
       DOCKERHUB_TOKEN:    { required: true }
+      SONAR_TOKEN:        { required: true }
 env:
   IMAGE_REF: ${{ inputs.image }}:${{ github.sha }}
 
