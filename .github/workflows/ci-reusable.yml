@@ -7,6 +7,7 @@ on:
       context:        { required: true, type: string }
       dockerfile:     { required: true, type: string }
       image:          { required: true, type: string }
+      sonar-project-key:  { required: true, type: string }
     secrets:
       DOCKERHUB_USERNAME: { required: true }
       DOCKERHUB_TOKEN:    { required: true }
@@ -40,7 +41,7 @@ jobs:
           args: >
             -Dsonar.host.url=https://sonarcloud.io
             -Dsonar.organization=maddu-dev
-            -Dsonar.projectKey=Maddu-dev_retail-app
+            -Dsonar.projectKey=${{ inputs.sonar-project-key }}
       - name: Quality Gate
         uses: sonarsource/sonarqube-quality-gate-action@v1.2.1
         env:
