@@ -3,7 +3,7 @@ name: catalog-ci
 on:
   push:
     branches: [main]
-    paths: ["src/catalog/**", ".github/workflows/**"]
+    paths: ["src/catalog/**", ".github/workflows/**", ".trivyignore"]
 
 jobs:
   ci:

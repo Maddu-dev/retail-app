@@ -3,7 +3,7 @@ name: orders-ci
 on:
   push:
     branches: [main]
-    paths: ["src/orders/**", ".github/workflows/**"]
+    paths: ["src/catalog/**", ".github/workflows/**", ".trivyignore"]
 
 jobs:
   ci:

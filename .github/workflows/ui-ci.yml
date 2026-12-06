@@ -3,7 +3,7 @@ name: ui-ci
 on:
   push:
     branches: [main]
-    paths: ["src/ui/**", ".github/workflows/**"]
+    paths: ["src/catalog/**", ".github/workflows/**", ".trivyignore"]
 
 jobs:
   ci:
