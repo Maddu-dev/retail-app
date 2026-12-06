@@ -15,7 +15,7 @@ jobs:
       service: checkout
       context: ./src/checkout
       dockerfile: ./src/checkout/Dockerfile
-      image: maddudev/retail-checkout
+      image: apsfl/retail-checkout
       sonar-project-key: maddu-dev_retail-checkout
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}

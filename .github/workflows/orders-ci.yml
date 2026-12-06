@@ -15,7 +15,7 @@ jobs:
       service: orders
       context: ./src/orders
       dockerfile: ./src/orders/Dockerfile
-      image: maddudev/retail-orders
+      image: apsfl/retail-orders
       sonar-project-key: maddu-dev_retail-orders
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
