@@ -3,7 +3,7 @@ name: checkout-ci
 on:
   push:
     branches: [main]
-    paths: ["src/catalog/**", ".github/workflows/**", ".trivyignore"]
+    paths: ["src/checkout/**", ".github/workflows/**", ".trivyignore"]
 
 jobs:
   ci:

@@ -3,7 +3,7 @@ name: cart-ci
 on:
   push:
     branches: [main]
-    paths: ["src/catalog/**", ".github/workflows/**", ".trivyignore"]
+    paths: ["src/cart/**", ".github/workflows/**", ".trivyignore"]
 
 jobs:
   ci:
