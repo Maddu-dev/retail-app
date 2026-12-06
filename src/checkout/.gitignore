@@ -43,3 +43,6 @@ lerna-debug.log*
 !.yarn/versions
 # SonarCloud scanner metadata
 **/.scannerwork/
+
+# SonarCloud scanner metadata
+**/.scannerwork/
