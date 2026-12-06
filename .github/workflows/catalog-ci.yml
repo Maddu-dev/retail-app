@@ -16,7 +16,7 @@ jobs:
       context: ./src/catalog
       dockerfile: ./src/catalog/Dockerfile
       image: apsfl/retail-catalog
-      sonar-project-key: Maddu-dev_retail-app
+      sonar-project-key: retail-app
     secrets:
       DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
       DOCKERHUB_TOKEN: ${{ secrets.DOCKERHUB_TOKEN }}

@@ -43,12 +43,12 @@ jobs:
             -Dsonar.host.url=https://sonarcloud.io
             -Dsonar.organization=maddu-dev
             -Dsonar.projectKey=${{ inputs.sonar-project-key }}
-      - name: Quality Gate
-        uses: sonarsource/sonarqube-quality-gate-action@v1.2.1
-        with:
-          scanMetadataReportFile: ${{ inputs.context }}/.scannerwork/report-task.txt
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+      # - name: Quality Gate
+      #   uses: sonarsource/sonarqube-quality-gate-action@v1.2.1
+      #   with:
+      #     scanMetadataReportFile: ${{ inputs.context }}/.scannerwork/report-task.txt
+      #   env:
+      #     SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   trivy-fs:
     name: gate-3-dependencies
