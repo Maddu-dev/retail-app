@@ -82,7 +82,7 @@ jobs:
       - name: Scan image (fails on CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
-          input: ${{ env.IMAGE_REF }}
+          image-ref: ${{ env.IMAGE_REF }}
           severity: HIGH,CRITICAL
           exit-code: "1"
           ignore-unfixed: true
