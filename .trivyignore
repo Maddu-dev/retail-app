@@ -13,3 +13,10 @@ CVE-2026-47884
 # (SSE findings: no Server-Sent Events usage anywhere in src/)
 CVE-2026-47890
 CVE-2026-59313
+
+# CVE-2026-47892 — spring-webflux 6.2.19, header-predicate bypass in WebFlux
+# functional endpoints (CVSS CRITICAL)
+# NOT REACHABLE: ui uses annotation-based MVC controllers; zero RouterFunction /
+# header predicates / RequestPredicates in src/ui (verified by grep)
+# Same structural fix: Spring Boot 4 / Framework 7.0.9 — see issue #N
+CVE-2026-47892
