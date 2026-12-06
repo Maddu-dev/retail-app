@@ -1,0 +1,4 @@
+# Enforce LF for shell scripts regardless of OS checkout settings
+*.sh text eol=lf
+mvnw text eol=lf
+*.cmd text eol=crlf

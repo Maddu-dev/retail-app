@@ -1,0 +1,15 @@
+# ============================================================
+# Present-but-not-reachable CVEs — justification documented, tracked in issue #<N>
+# These exist in spring-webmvc 6.2.x (EOL line, no OSS fix; fixed only in
+# Spring Framework 7.0.9 / Spring Boot 4). Reachability verified by grep:
+# zero XsltView/XSLT usage and zero catch-all (/**) view mappings in src/.
+# ============================================================
+
+# CVE-2026-47884 — XsltView path limitation -> SSRF/RCE (CVSS 9.8)
+# NOT REACHABLE: app never uses XsltView (Thymeleaf UI, REST APIs)
+CVE-2026-47884
+
+# Spring 6.2.x EOL siblings fixed only in 7.0.9 — same justification.
+# (SSE findings: no Server-Sent Events usage anywhere in src/)
+CVE-2026-47890
+CVE-2026-59313
