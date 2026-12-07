@@ -78,8 +78,16 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Build image
-        run: docker build -f ${{ inputs.dockerfile }} -t ${{ env.IMAGE_REF }} ${{ inputs.context }}
+      - name: Build image (with layer cache)
+        uses: docker/build-push-action@v6
+        with:
+          context: ${{ inputs.context }}
+          file: ${{ inputs.dockerfile }}
+          load: true 
+          push: false               # push happens only after the scan passes
+          tags: ${{ env.IMAGE_REF }}
+          cache-from: type=gha,scope=${{ inputs.service }}
+          cache-to: type=gha,mode=max,scope=${{ inputs.service }}
       - name: Scan image (fails on CRITICAL)
         uses: aquasecurity/trivy-action@v0.36.0
         with:
