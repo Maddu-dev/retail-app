@@ -101,4 +101,19 @@ jobs:
       - uses: sigstore/cosign-installer@v4.1.4
       - name: Sign image (keyless)
         run: cosign sign --yes ${{ env.IMAGE_REF }}
+
+      - name: Promote to gitops (bump dev image tag)
+        env:
+          GITOPS_PAT: ${{ secrets.GITOPS_PAT }}
+        run: |
+          git config --global user.name  "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git clone --depth 1 https://x-access-token:${GITOPS_PAT}@github.com/Maddu-dev/retail-gitops.git
+          cd retail-gitops
+          sed -i "s|tag: .*|tag: ${{ github.sha }}|" envs/dev/${{ inputs.service }}.yaml
+          if git diff --quiet; then
+            echo "tag already current"; exit 0
+          fi
+          git commit -am "promote ${{ inputs.service }} -> ${{ github.sha }}"
+          git push
         
