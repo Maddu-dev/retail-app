@@ -12,6 +12,7 @@ on:
       DOCKERHUB_USERNAME: { required: true }
       DOCKERHUB_TOKEN:    { required: true }
       SONAR_TOKEN:        { required: true }
+      GITOPS_PAT:         { required: true }
 env:
   IMAGE_REF: ${{ inputs.image }}:${{ github.sha }}
 
