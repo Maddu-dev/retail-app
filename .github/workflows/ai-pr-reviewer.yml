@@ -1,0 +1,24 @@
+# retail-app/.github/workflows/ai-pr-reviewer.yml
+name: ai-pr-reviewer
+on:
+  pull_request: { types: [opened, synchronize, ready_for_review] }
+permissions:
+  contents: read
+  models: read
+  pull-requests: write        # REQUIRED — reusable workflows can only narrow permissions, never widen them
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    outputs: { diff: steps.d.outputs.diff }
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - id: d
+        run: |
+          DIFF=$(git diff origin/${{ github.base_ref }}...HEAD | head -c 22000)   # ~6K-token cap
+          echo "diff<<EOF" >> "$GITHUB_OUTPUT"; echo "$DIFF" >> "$GITHUB_OUTPUT"; echo "EOF" >> "$GITHUB_OUTPUT"
+  review:
+    needs: diff
+    uses: Maddu-dev/retail-deployment-agent/.github/workflows/pr-review.yml@main
+    with:
+      diff: ${{ needs.diff.outputs.diff }}
