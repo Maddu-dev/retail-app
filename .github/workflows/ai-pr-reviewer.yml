@@ -22,3 +22,5 @@ jobs:
     uses: Maddu-dev/retail-deployment-agent/.github/workflows/pr-review.yml@main
     with:
       diff: ${{ needs.diff.outputs.diff }}
+    secrets:
+      MOONSHOT_API_KEY: ${{ secrets.MOONSHOT_API_KEY }}
