@@ -178,3 +178,31 @@ AND DISCLAIMERS APPLY EXCEPT TO THE EXTENT PROHIBITED BY APPLICABLE LAW.
 
 MariaDB Community License - [LICENSE](https://mariadb.com/kb/en/mariadb-licenses/)
 MySQL Community Edition - [LICENSE](https://github.com/mysql/mysql-server/blob/8.0/LICENSE)
+
+---
+
+## Platform CI/CD & GitOps
+
+This repository is the source of truth for five services (ui · catalog · cart · orders · checkout).
+Infrastructure, environments and deployments live in separate repos:
+
+| Repo | Purpose |
+| ---- | ------- |
+| [retail-gitops](https://github.com/Maddu-dev/retail-gitops) | Helm charts, ArgoCD Applications (app-of-apps), environment values, dev dependencies |
+| [retail-platform](https://github.com/Maddu-dev/retail-platform) | Terraform — VPC, EKS 1.33, Secrets Manager, S3-native state locking |
+| [retail-deployment-agent](https://github.com/Maddu-dev/retail-deployment-agent) | AI-assisted PR review workflows (reusable, provider-portable) |
+
+### CI pipeline (per service)
+
+Every pull request runs four gates, then merges to `main` trigger build + promotion:
+
+1. **Path-filter check** — skip jobs untouched by the PR
+2. **Build & unit tests** — language-native toolchain
+3. **Trivy vulnerability scan** — image + dependency CVEs (no `.trivyignore` suppressions without a tracking issue)
+4. **Helm lint & template** — chart validation
+
+On merge: image is built, signed, pushed to Docker Hub (`apsfl/retail-*`), and the tag is promoted to `retail-gitops/envs/dev/&lt;service&gt;.yaml` automatically (GitOps write-back loop).
+
+### AI-assisted PR review
+
+`ai-pr-reviewer.yml` calls a reusable workflow in **retail-deployment-agent** that sends the PR diff to an LLM (model configurable via `vars.REVIEW_MODEL`). Reviews are **advisory comments only** — COMMENT event, `contents:read`, single API-key secret, never blocks CI. See the [guardrails](https://github.com/Maddu-dev/retail-deployment-agent) there for the full list.
